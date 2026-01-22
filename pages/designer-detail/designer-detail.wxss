@@ -1,0 +1,184 @@
+/* 设计师详情页样式 */
+.designer-detail-page {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  padding: 32rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 设计师头部 */
+.designer-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.designer-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.designer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.designer-name {
+  font-size: 36rpx;
+  font-weight: 400;
+  color: #333333;
+}
+
+.designer-title {
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: 300;
+}
+
+.designer-education {
+  font-size: 24rpx;
+  color: #999999;
+  font-weight: 300;
+}
+
+/* 简介区域 */
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.bio-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.8;
+  font-weight: 300;
+  text-align: justify;
+}
+
+/* 获奖情况 */
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.award-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.award-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}
+
+.award-name {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 300;
+}
+
+/* 项目列表 */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.project-item {
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.project-image {
+  width: 100%;
+  height: 240rpx;
+  display: block;
+}
+
+.project-info {
+  padding: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.project-name {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 300;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-location {
+  font-size: 22rpx;
+  color: #999999;
+  font-weight: 300;
+}
+
+/* 音频导览 */
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.audio-player {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.play-btn {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+}
+
+.audio-progress {
+  flex: 1;
+}
+
+.audio-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}

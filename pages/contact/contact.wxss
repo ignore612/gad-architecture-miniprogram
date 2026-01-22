@@ -1,0 +1,235 @@
+/* 联系我们页面 - 高度还原设计稿 */
+.contact-page {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 32rpx 28rpx 64rpx;
+}
+
+.top-card {
+  padding: 20rpx 0 28rpx;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.logo {
+  font-size: 88rpx;
+  font-weight: 300;
+  color: #ef4444;
+  letter-spacing: 6rpx;
+}
+
+.inline-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  align-items: flex-end;
+}
+
+.inline-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.inline-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.inline-text {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 300;
+}
+
+.divider {
+  margin-top: 24rpx;
+  height: 1rpx;
+  background: #e5e5e5;
+}
+
+.section {
+  padding: 40rpx 0 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.title-en {
+  font-size: 22rpx;
+  color: #9ca3af;
+  letter-spacing: 2rpx;
+}
+
+.title-cn {
+  font-size: 30rpx;
+  color: #111827;
+  font-weight: 500;
+}
+
+/* 社交列表 */
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 22rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+  transition: background 0.2s;
+}
+
+.social-item:active {
+  background: #f3f4f6;
+}
+
+.social-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.social-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.social-name {
+  font-size: 26rpx;
+  color: #1f2937;
+  font-weight: 400;
+}
+
+.social-account {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+/* 联系方式卡片 */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.contact-card {
+  padding: 18rpx 20rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  flex: 1;
+}
+
+.card-icon {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.card-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.card-label {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+.card-value {
+  font-size: 26rpx;
+  color: #1f2937;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.card-value.link {
+  text-decoration: underline;
+  text-underline-offset: 4rpx;
+}
+
+/* 服务按钮 */
+.service-btn {
+  width: 100%;
+  height: 92rpx;
+  margin-top: 8rpx;
+  background: #0f172a;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border: none;
+}
+
+.service-btn::after { border: none; }
+
+.service-icon {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.service-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* 页脚 */
+.footer {
+  padding: 48rpx 0 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #9ca3af;
+  font-weight: 300;
+}
+
+/* 通用链接下划线 */
+.link {
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2rpx;
+  width: 100%;
+  height: 1rpx;
+  background: currentColor;
+  opacity: 0.4;
+}

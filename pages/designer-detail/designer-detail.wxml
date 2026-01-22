@@ -1,0 +1,82 @@
+<!--设计师详情页-->
+<view class="designer-detail-page">
+  <!-- 设计师头部 -->
+  <view class="designer-header card">
+    <view class="designer-avatar">
+      <text class="avatar-text">{{designer.name.substring(0, 1)}}</text>
+    </view>
+    <view class="designer-info">
+      <text class="designer-name">{{designer.name}}</text>
+      <text class="designer-title">{{designer.title}}</text>
+      <text class="designer-education" wx:if="{{designer.education}}">{{designer.education}}</text>
+    </view>
+  </view>
+
+  <!-- 个人简介 -->
+  <view class="bio-section card">
+    <text class="section-title">个人简介</text>
+    <text class="bio-text">{{designer.bio}}</text>
+  </view>
+
+  <!-- 获奖情况 -->
+  <view class="awards-section card" wx:if="{{designer.awards && designer.awards.length > 0}}">
+    <text class="section-title">获奖情况</text>
+    <view class="awards-list">
+      <view class="award-item" wx:for="{{designer.awards}}" wx:key="*this">
+        <image class="award-icon" src="/images/trophy.png" />
+        <text class="award-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 代表项目 -->
+  <view class="projects-section card">
+    <text class="section-title">代表项目 ({{projects.length}})</text>
+    <view class="projects-grid">
+      <view 
+        class="project-item" 
+        wx:for="{{projects}}" 
+        wx:key="id"
+        bindtap="onProjectClick"
+        data-id="{{item.id}}"
+      >
+        <image class="project-image" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
+        <view class="project-info">
+          <text class="project-name">{{item.name}}</text>
+          <text class="project-location">{{item.location.city}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主创导览 -->
+  <view class="audio-section card" wx:if="{{designer.audioGuideUrl}}">
+    <view class="section-header">
+      <text class="section-title">主创导览</text>
+    </view>
+    
+    <view class="audio-player">
+      <view class="audio-controls">
+        <image 
+          class="play-btn" 
+          src="{{isPlaying ? '/images/pause.png' : '/images/play.png'}}" 
+          bindtap="onTogglePlay"
+        />
+        <view class="audio-progress">
+          <slider 
+            value="{{audioProgress}}" 
+            max="100" 
+            bindchange="onProgressChange"
+            activeColor="#333333"
+            backgroundColor="#e5e7eb"
+            block-size="12"
+          />
+          <view class="audio-time">
+            <text>{{currentTime}}</text>
+            <text>{{duration}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

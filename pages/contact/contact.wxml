@@ -1,0 +1,110 @@
+<!-- 联系我们页面 - 高度还原设计稿 -->
+<view class="contact-page">
+  <!-- 顶部品牌栏 -->
+  <view class="top-card">
+    <view class="top-row">
+      <text class="logo">gad</text>
+      <view class="inline-links">
+        <view class="inline-item" bindtap="onOpenWebsite">
+          <image class="inline-icon" src="/images/social/globe.png" mode="aspectFit" />
+          <text class="inline-text link">www.gad.com.cn</text>
+        </view>
+        <view class="inline-item" bindtap="onCallPhone">
+          <image class="inline-icon" src="/images/social/phone-dark.png" mode="aspectFit" />
+          <text class="inline-text link">4008-330-118</text>
+        </view>
+      </view>
+    </view>
+    <view class="divider"></view>
+  </view>
+
+  <!-- 关注我们 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="title-en">FOLLOW US</text>
+      <text class="title-cn">关注我们</text>
+    </view>
+
+    <view class="social-list">
+      <view class="social-item" bindtap="onSocialClick" data-type="wechat" data-account="@gad杰地设计">
+        <view class="social-left">
+          <image class="social-icon" src="/images/social/wechat.png" mode="aspectFit" />
+          <text class="social-name">微信</text>
+        </view>
+        <text class="social-account">@gad杰地设计</text>
+      </view>
+
+      <view class="social-item" bindtap="onSocialClick" data-type="weibo" data-account="@gad杰地设计">
+        <view class="social-left">
+          <image class="social-icon" src="/images/social/weibo.png" mode="aspectFit" />
+          <text class="social-name">微博</text>
+        </view>
+        <text class="social-account">@gad杰地设计</text>
+      </view>
+
+      <view class="social-item" bindtap="onSocialClick" data-type="video" data-account="@gad杰地设计">
+        <view class="social-left">
+          <image class="social-icon" src="/images/social/video.png" mode="aspectFit" />
+          <text class="social-name">视频号</text>
+        </view>
+        <text class="social-account">@gad杰地设计</text>
+      </view>
+
+      <view class="social-item" bindtap="onSocialClick" data-type="redbook" data-account="@gad杰地设计">
+        <view class="social-left">
+          <image class="social-icon" src="/images/social/redbook.png" mode="aspectFit" />
+          <text class="social-name">小红书</text>
+        </view>
+        <text class="social-account">@gad杰地设计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="title-en">CONTACT</text>
+      <text class="title-cn">联系方式</text>
+    </view>
+
+    <view class="card-list">
+      <view class="contact-card" bindtap="onCopyEmail">
+        <view class="card-left">
+          <image class="card-icon" src="/images/social/mail.png" mode="aspectFit" />
+          <view class="card-texts">
+            <text class="card-label">品牌合作</text>
+            <text class="card-value link">brand@gad.com.cn</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="contact-card" bindtap="onOpenMap">
+        <view class="card-left">
+          <image class="card-icon" src="/images/social/location.png" mode="aspectFit" />
+          <view class="card-texts">
+            <text class="card-label">公司地址</text>
+            <text class="card-value">浙江省杭州市西湖区双龙井号1号楼</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 在线客服 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="title-en">SERVICE</text>
+      <text class="title-cn">在线客服</text>
+    </view>
+    <button class="service-btn" open-type="contact">
+      <image class="service-icon" src="/images/social/wechat-work.png" mode="aspectFit" />
+      <text class="service-text">企业微信在线咨询</text>
+    </button>
+  </view>
+
+  <!-- 页脚 -->
+  <view class="footer">
+    <text class="footer-text">© 2024 gad建筑设计</text>
+    <text class="footer-text">All Rights Reserved</text>
+  </view>
+</view>

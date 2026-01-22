@@ -1,0 +1,55 @@
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 构建输出
+dist/
+build/
+*.local
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 微信开发者工具
+project.private.config.json
+.codebuddy/
+.snapshots/
+
+# 日志
+logs/
+*.log
+
+# 临时文件
+*.tmp
+.cache/
+
+# 测试
+coverage/
+
+# 云开发
+cloudbase-upload-log/
+
+# React 构建
+admin/dist/
+admin/.vite/
+admin/node_modules/
+
+# 图片资源 (如需上传到云存储,可添加)
+# images/*.png
+# images/*.jpg

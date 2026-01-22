@@ -1,0 +1,254 @@
+<!--项目详情页 - 按截图还原-->
+<view class="project-detail-page">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view class="nav-btn close-btn" bindtap="onClose">
+      <text>✕</text>
+    </view>
+    
+    <view class="benchmark-tag" wx:if="{{project.isBenchmark}}">
+      <text class="star-icon">★</text>
+      <text>标杆项目</text>
+    </view>
+    
+    <view class="nav-btn share-btn" bindtap="onShareClick">
+      <text>🔗</text>
+    </view>
+  </view>
+
+  <!-- 主图区域 -->
+  <view class="main-image-container">
+    <image class="main-image" src="{{project.images[currentImageIndex]}}" mode="aspectFill" />
+    
+    <!-- 左右切换按钮 -->
+    <view class="nav-arrow left" bindtap="onPrevImage" wx:if="{{project.images.length > 1}}">
+      <text>‹</text>
+    </view>
+    <view class="nav-arrow right" bindtap="onNextImage" wx:if="{{project.images.length > 1}}">
+      <text>›</text>
+    </view>
+    
+    <!-- 指示点 -->
+    <view class="indicator-dots">
+      <view 
+        class="dot {{currentImageIndex === index ? 'active' : ''}}"
+        wx:for="{{project.images}}" 
+        wx:key="index"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 缩略图 -->
+  <scroll-view class="thumbnails-container" scroll-x="{{true}}">
+    <view class="thumbnails-wrapper">
+      <view 
+        class="thumbnail {{currentImageIndex === index ? 'active' : ''}}"
+        wx:for="{{project.images}}" 
+        wx:key="index"
+        bindtap="onThumbnailClick"
+        data-index="{{index}}"
+      >
+        <image class="thumbnail-img" src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 项目标题区 -->
+  <view class="title-section">
+    <view class="title-row">
+      <text class="project-title">{{project.name}}</text>
+      <view class="type-tag">
+        <text class="tag-icon">🏢</text>
+        <text>{{project.typeName}}</text>
+      </view>
+    </view>
+    
+    <!-- 主创导览按钮 -->
+    <view class="audio-guide-btn" bindtap="onAudioGuideClick" wx:if="{{leadDesigner && leadDesigner.audioGuideUrl}}">
+      <text class="headphone-icon">🎧</text>
+      <text>主创导览</text>
+    </view>
+  </view>
+
+  <!-- 项目信息网格 -->
+  <view class="info-grid">
+    <view class="info-cell">
+      <text class="cell-label">建筑面积</text>
+      <text class="cell-value">{{project.area}} 万㎡</text>
+    </view>
+    <view class="info-cell">
+      <text class="cell-label">用地面积</text>
+      <text class="cell-value">{{project.landArea}} 万㎡</text>
+    </view>
+    <view class="info-cell">
+      <text class="cell-label">竣工时间</text>
+      <text class="cell-value">{{project.completedYear}}</text>
+    </view>
+    <view class="info-cell">
+      <text class="cell-label">容积率</text>
+      <text class="cell-value">{{project.floorAreaRatio}}</text>
+    </view>
+  </view>
+
+  <!-- 项目地址 -->
+  <view class="address-section">
+    <text class="address-icon">📍</text>
+    <text class="address-label">项目地址</text>
+    <text class="address-text">{{project.location.address}}</text>
+  </view>
+
+  <!-- 建筑设计 -->
+  <view class="design-section">
+    <text class="section-title">建筑设计</text>
+    <view class="designers-list">
+      <view 
+        class="designer-tag {{item.isLead ? 'lead' : ''}}"
+        wx:for="{{architecturalDesigners}}" 
+        wx:key="name"
+        bindtap="onDesignerClick"
+        data-designer="{{item}}"
+      >
+        <text class="star-icon" wx:if="{{item.isLead}}">★</text>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技术设计 -->
+  <view class="design-section" wx:if="{{project.technicalDesigners && project.technicalDesigners.length > 0}}">
+    <text class="section-title">技术设计</text>
+    <view class="designers-list">
+      <view 
+        class="designer-tag"
+        wx:for="{{project.technicalDesigners}}" 
+        wx:key="*this"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 项目摄影 -->
+  <view class="design-section" wx:if="{{project.photographer}}">
+    <text class="section-title">项目摄影</text>
+    <text class="photographer-name">{{project.photographer}}</text>
+  </view>
+
+  <!-- 项目简介 -->
+  <view class="description-section" wx:if="{{project.description}}">
+    <text class="section-title">项目简介</text>
+    <text class="desc-text">{{project.description}}</text>
+  </view>
+
+  <!-- 张建国的其他作品 -->
+  <view class="related-section">
+    <text class="section-title">{{leadDesigner ? leadDesigner.name : '设计师'}}的其他作品</text>
+    
+    <view 
+      class="related-card"
+      wx:for="{{recommendedProjects}}" 
+      wx:key="id"
+      bindtap="onRecommendClick"
+      data-id="{{item.id}}"
+    >
+      <image class="related-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="related-info">
+        <view class="related-title-row">
+          <text class="related-title">{{item.name}}</text>
+          <text class="star-icon" wx:if="{{item.isBenchmark}}">★</text>
+        </view>
+        <text class="related-desc">
+          {{item.location.city}}·{{item.typeName}}·{{item.area}}㎡·竣工于{{item.completedYear}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设计师详情弹窗 -->
+  <view class="designer-modal {{showDesignerModal ? 'show' : ''}}" bindtap="onCloseDesignerModal">
+    <view class="modal-content" catchtap="onStopPropagation">
+      <view class="modal-close" bindtap="onCloseDesignerModal">
+        <text>✕</text>
+      </view>
+      
+      <view class="designer-detail" wx:if="{{selectedDesigner}}">
+        <image class="designer-avatar" src="{{selectedDesigner.avatar || '/images/avatar-placeholder.png'}}" mode="aspectFill" />
+        
+        <view class="designer-info">
+          <text class="designer-name">{{selectedDesigner.name}}</text>
+          <text class="designer-title">{{selectedDesigner.title}}</text>
+          
+          <view class="divider"></view>
+          
+          <text class="info-label">个人简介</text>
+          <text class="info-text">{{selectedDesigner.bio || '暂无简介'}}</text>
+          
+          <view class="specialties" wx:if="{{selectedDesigner.specialties && selectedDesigner.specialties.length > 0}}">
+            <text class="info-label">擅长领域</text>
+            <view class="specialty-tags">
+              <text class="specialty-tag" wx:for="{{selectedDesigner.specialties}}" wx:key="*this">{{item}}</text>
+            </view>
+          </view>
+          
+          <button class="detail-btn" bindtap="onViewDesignerDetail">查看详细资料</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享选项弹窗 -->
+  <view class="share-modal {{showShareModal ? 'show' : ''}}" bindtap="onCloseShareModal">
+    <view class="share-content" catchtap="onStopPropagation">
+      <text class="share-title">分享项目</text>
+      
+      <view class="share-options">
+        <view class="share-option" bindtap="onGeneratePoster">
+          <view class="option-icon">📄</view>
+          <text class="option-text">生成长图</text>
+          <text class="option-desc">保存到相册分享</text>
+        </view>
+        
+        <view class="share-option" bindtap="onShareMiniProgram">
+          <view class="option-icon">📱</view>
+          <text class="option-text">转发小程序</text>
+          <text class="option-desc">分享给微信好友</text>
+        </view>
+      </view>
+      
+      <view class="cancel-btn" bindtap="onCloseShareModal">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 音频播放器浮层 -->
+  <view class="audio-player-float {{showAudioPlayer ? 'show' : ''}}" wx:if="{{leadDesigner && leadDesigner.audioGuideUrl}}">
+    <view class="player-header">
+      <text class="player-title">主创导览 - {{leadDesigner.name}}</text>
+      <view class="close-player" bindtap="onCloseAudioPlayer">
+        <text>✕</text>
+      </view>
+    </view>
+    
+    <view class="player-controls">
+      <view class="play-btn" bindtap="onTogglePlay">
+        <text>{{isPlaying ? '⏸' : '▶'}}</text>
+      </view>
+      
+      <view class="progress-container">
+        <slider 
+          value="{{audioProgress}}" 
+          max="100" 
+          bindchange="onProgressChange"
+          activeColor="#1a1a1a"
+          backgroundColor="#e5e5e5"
+          block-size="12"
+        />
+        <view class="time-info">
+          <text>{{currentTime}}</text>
+          <text>{{duration}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
